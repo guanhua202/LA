@@ -27,7 +27,7 @@ def get_unique_ips():
 	return unique_ips
 
 def check_void_logs():
-	if requests == []:
+	if not requests:
 		return False
 	else:
 		return True
@@ -43,7 +43,7 @@ def file_to_dict(file):
 	for line in file.readlines():
 		line = line.strip().split()
 
-		if line == []:
+		if not line:
 			continue
 		else:
 			line = dict(ID=request_id, ip=line[0], method=line[1], path=line[2], status=int(line[3]))
@@ -116,7 +116,7 @@ def get_ips_only():
 def show_all_logs():
 	render_table_of_ip()
 
-	if requests == []:
+	if not requests:
 		print("Ничего не найдено.")
 		sleep(0.5)
 	else:
